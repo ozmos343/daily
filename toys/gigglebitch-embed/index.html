@@ -4,7 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark light" />
-<script>(function(){var t="dark";try{var s=window.localStorage.getItem("casuconsulto-theme");if(s==="light"||s==="dark")t=s;}catch(e){}document.documentElement.setAttribute("data-theme",t);})();</script>
+<script src="/assets/shared/js/site-config.js"></script>
+<script>(function(){var t="dark";try{var s=window.localStorage.getItem((window.SITE_CONFIG && window.SITE_CONFIG.themeKey) || "casuconsulto-theme");if(s==="light"||s==="dark")t=s;}catch(e){}document.documentElement.setAttribute("data-theme",t);})();</script>
 <link rel="icon" href="data:," />
 <title>gigglebitch embed &middot; toys &middot; daily &middot; oz</title>
 <link rel="stylesheet" href="/assets/shared/css/living-background.css">
@@ -938,7 +939,7 @@ const BUILTIN_PRESETS = {"apostle_static": "channel_shift amount=0.03..0.07 | sc
    gigglebitch source; nothing here loosens them. url params are
    untrusted input: they go through parseDSL and nothing else.
    ================================================================ */
-var EMBED_BASE = "https://daily.casuconsulto.click/toys/gigglebitch-embed/";
+var EMBED_BASE = ((window.SITE_CONFIG && window.SITE_CONFIG.siteUrl) || "https://daily.casuconsulto.click") + "/toys/gigglebitch-embed/";
 var WORK_MAX = 1200;
 var DEFAULT_PRESET = "vhs_ghost";
 var $ = function (id) { return document.getElementById(id); };
